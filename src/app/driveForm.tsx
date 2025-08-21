@@ -4,12 +4,10 @@ import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -47,7 +45,11 @@ export default function DriveForm() {
             <FormItem>
               <FormLabel>Google Drive Link</FormLabel>
               <FormControl>
-                <Input placeholder="shadcn" type="text" {...field} />
+                <Input
+                  placeholder="https://drive.google.com/file/d/{id}/view OR https://drive.google.com/uc?id={id}"
+                  type="text"
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -57,7 +59,11 @@ export default function DriveForm() {
           <Button
             type="button"
             onClick={() => {
-              toast.success("Embed copied.");
+              if (embed) {
+                toast.success("Embed copied.");
+              } else {
+                toast.error("Invalid Drive Link");
+              }
               navigator.clipboard.writeText(embed);
             }}
           >
@@ -66,7 +72,11 @@ export default function DriveForm() {
           <Button
             type="button"
             onClick={() => {
-              toast.success("Source copied.");
+              if (lh3Output) {
+                toast.success("Source copied.");
+              } else {
+                toast.error("Invalid Drive Link");
+              }
               navigator.clipboard.writeText(lh3Output);
             }}
           >
